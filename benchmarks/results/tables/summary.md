@@ -1,0 +1,32 @@
+| Rank | Algorithm | Mean seconds |
+|---:|---|---:|
+| 1 | `timsort` | 0.00000702 |
+| 2 | `tournament_sort` | 0.00002524 |
+| 3 | `heap_sort` | 0.00002808 |
+| 4 | `shell_sort` | 0.00004324 |
+| 5 | `introsort` | 0.00005125 |
+| 6 | `comb_sort` | 0.00005703 |
+| 7 | `insertion_sort` | 0.00005789 |
+| 8 | `run_detection_hybrid_sort` | 0.00006028 |
+| 9 | `strand_sort` | 0.00009416 |
+| 10 | `adaptive_hybrid_sort` | 0.00009835 |
+| 11 | `binary_insertion_sort` | 0.00010140 |
+| 12 | `cocktail_shaker_sort` | 0.00011993 |
+| 13 | `selection_sort` | 0.00012455 |
+| 14 | `tree_sort` | 0.00012581 |
+| 15 | `optimized_bubble_sort` | 0.00012608 |
+| 16 | `radix_sort` | 0.00012941 |
+| 17 | `bucket_sort` | 0.00014291 |
+| 18 | `gnome_sort` | 0.00014364 |
+| 19 | `bubble_sort` | 0.00017620 |
+| 20 | `three_way_quick_sort` | 0.00018065 |
+| 21 | `quick_sort` | 0.00022586 |
+| 22 | `randomized_quick_sort` | 0.00023843 |
+| 23 | `cycle_sort` | 0.00024324 |
+| 24 | `counting_sort` | 0.00032842 |
+| 25 | `bitonic_sort` | 0.00034018 |
+| 26 | `pancake_sort` | 0.00040316 |
+| 27 | `iterative_merge_sort` | 0.00043160 |
+| 28 | `entropy_aware_sort` | 0.00056317 |
+| 29 | `merge_sort` | 0.00057210 |
+| 30 | `odd_even_sort` | 0.00069936 |
