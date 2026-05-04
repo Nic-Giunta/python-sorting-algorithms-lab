@@ -31,6 +31,7 @@ from sorting_lab.algorithms.tournament_sort import tournament_sort
 from sorting_lab.algorithms.experimental.adaptive_hybrid_sort import adaptive_hybrid_sort
 from sorting_lab.algorithms.experimental.entropy_aware_sort import entropy_aware_sort
 from sorting_lab.algorithms.experimental.run_detection_hybrid_sort import run_detection_hybrid_sort
+from sorting_lab.algorithms.experimental.runfusion_sort import runfusion_sort
 
 T = TypeVar("T")
 SortFunction = Callable[[Sequence[Any]], list[Any]]
@@ -84,6 +85,7 @@ ALGORITHM_REGISTRY: dict[str, SortFunction] = {
     "adaptive_hybrid_sort": adaptive_hybrid_sort,
     "entropy_aware_sort": entropy_aware_sort,
     "run_detection_hybrid_sort": run_detection_hybrid_sort,
+    "runfusion_sort": runfusion_sort,
 }
 
 ALGORITHM_SPECS: dict[str, AlgorithmSpec] = {
@@ -117,6 +119,7 @@ ALGORITHM_SPECS: dict[str, AlgorithmSpec] = {
     "adaptive_hybrid_sort": AlgorithmSpec("AdaptiveHybridSort", "experimental hybrid", "input-dependent", "input-dependent", "O(n log n) except counting path O(n+k)", "O(n+k)", False, False, True, True, "Heuristic combination of known techniques."),
     "entropy_aware_sort": AlgorithmSpec("EntropyAwareSort", "experimental hybrid", "input-dependent", "input-dependent", "O(n log n) except integer paths", "O(n+k)", False, False, True, False, "Entropy/range-driven strategy selection."),
     "run_detection_hybrid_sort": AlgorithmSpec("RunDetectionHybridSort", "experimental hybrid", "O(n)", "O(n log n)", "O(n log n)", "O(n)", True, False, True, True, "Simplified TimSort-like run detection."),
+    "runfusion_sort": AlgorithmSpec("RunFusion Sort", "experimental hybrid", "O(n)", "O(n log n)", "O(n log n)", "O(n)", True, False, True, True, "Experimental stable run-fusion merge sort; research prototype, no superiority claim."),
 }
 
 COMPARISON_COUNT_COMPATIBLE = {

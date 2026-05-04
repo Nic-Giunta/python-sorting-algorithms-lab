@@ -5,6 +5,7 @@ import random
 from sorting_lab.algorithms.experimental.adaptive_hybrid_sort import adaptive_hybrid_sort
 from sorting_lab.algorithms.experimental.entropy_aware_sort import entropy_aware_sort, normalized_shannon_entropy
 from sorting_lab.algorithms.experimental.run_detection_hybrid_sort import run_detection_hybrid_sort
+from sorting_lab.algorithms.experimental.runfusion_sort import runfusion_sort
 
 
 def test_experimental_algorithms_match_sorted() -> None:
@@ -14,7 +15,13 @@ def test_experimental_algorithms_match_sorted() -> None:
         [rng.randint(-10, 10) for _ in range(200)],
         [1, 1, 1, 2, 2, 0, 0, 3] * 10,
     ]
-    for algorithm in [adaptive_hybrid_sort, entropy_aware_sort, run_detection_hybrid_sort]:
+    algorithms = [
+        adaptive_hybrid_sort,
+        entropy_aware_sort,
+        run_detection_hybrid_sort,
+        runfusion_sort,
+    ]
+    for algorithm in algorithms:
         for case in cases:
             assert algorithm(case) == sorted(case)
 

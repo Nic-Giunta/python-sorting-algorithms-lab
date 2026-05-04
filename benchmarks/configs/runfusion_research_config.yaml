@@ -1,0 +1,31 @@
+seed: 42
+repetitions: 3
+sizes: [100, 1000, 10000, 100000]
+datasets:
+  - long_runs
+  - short_runs
+  - irregular_runs
+  - nearly_sorted
+  - reverse_sorted
+  - random_uniform
+  - few_distinct
+  - all_equal
+  - mostly_equal_with_noise
+  - sawtooth
+  - organ_pipe
+  - adversarial_runs
+algorithms:
+  - timsort
+  - merge_sort
+  - iterative_merge_sort
+  - run_detection_hybrid_sort
+  - adaptive_hybrid_sort
+  - entropy_aware_sort
+  - runfusion_sort
+  - introsort
+  - three_way_quick_sort
+  - counting_sort
+  - radix_sort
+collect_memory: true
+estimate_comparisons: true
+output_csv: benchmarks/results/raw/runfusion_research_results.csv

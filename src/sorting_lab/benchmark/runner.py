@@ -25,7 +25,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "datasets": [
         "random_uniform", "already_sorted", "reverse_sorted", "nearly_sorted",
         "many_duplicates", "few_distinct", "with_negatives", "periodic_pattern",
-        "sorted_blocks", "gaussian_distribution", "zipf_like", "small_random",
+        "sorted_blocks", "long_runs", "short_runs", "all_equal",
+        "mostly_equal_with_noise", "gaussian_distribution", "zipf_like", "small_random",
     ],
     "algorithms": list(ALGORITHM_REGISTRY.keys()),
     "timeout_hint_seconds": 2.0,
@@ -149,7 +150,7 @@ def run_benchmarks(config_path: str | Path | None = None) -> Path:
                     "error": error,
                 })
     with output_csv.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return output_csv

@@ -11,6 +11,10 @@ datasets:
   - with_negatives
   - periodic_pattern
   - sorted_blocks
+  - long_runs
+  - short_runs
+  - all_equal
+  - mostly_equal_with_noise
   - gaussian_distribution
   - zipf_like
   - small_random
@@ -45,6 +49,7 @@ algorithms:
   - adaptive_hybrid_sort
   - entropy_aware_sort
   - run_detection_hybrid_sort
+  - runfusion_sort
 collect_memory: true
 estimate_comparisons: true
 output_csv: benchmarks/results/raw/results.csv

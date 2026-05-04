@@ -10,7 +10,7 @@ The repository is designed for correctness first. It does **not** claim that any
 - Provide tests that compare every implementation with Python `sorted()`.
 - Benchmark algorithms on multiple input distributions without timing dataset generation.
 - Generate raw CSV files, Markdown ranking tables, and SVG plots from raw results.
-- Explore three experimental hybrid candidates while clearly distinguishing variants, heuristics, and true novelty claims.
+- Explore experimental hybrid candidates while clearly distinguishing variants, heuristics, and true novelty claims.
 
 ## Installation
 
@@ -104,6 +104,7 @@ The default config is deliberately conservative (`n = 16, 64`) so that every alg
 | `adaptive_hybrid_sort` | experimental hybrid | input-dependent | input-dependent | O(n log n) except counting path O(n+k) | O(n+k) | no | yes |
 | `entropy_aware_sort` | experimental hybrid | input-dependent | input-dependent | O(n log n) except integer paths | O(n+k) | no | yes |
 | `run_detection_hybrid_sort` | experimental hybrid | O(n) | O(n log n) | O(n log n) | O(n) | yes | yes |
+| `runfusion_sort` | experimental hybrid | O(n) | O(n log n) | O(n log n) | O(n) | yes | yes |
 
 ## Initial results
 
@@ -124,6 +125,10 @@ A distribution-aware strategy that estimates value entropy and integer range. It
 ### RunDetectionHybridSort
 
 A stable simplified TimSort-inspired algorithm that detects ascending/descending runs, reverses descending runs, extends short runs with insertion sort, and merges runs stably.
+
+### RunFusion Sort
+
+An experimental stable run-fusion merge sort research prototype. The v0 implementation detects natural ascending and strictly descending runs, extends short runs with stable insertion sort, and merges adjacent runs with a balanced natural-merge policy. It is documented in [`docs/runfusion_sort.md`](docs/runfusion_sort.md) and is not a demonstration of superiority over TimSort.
 
 ## Scientific disclaimer
 
