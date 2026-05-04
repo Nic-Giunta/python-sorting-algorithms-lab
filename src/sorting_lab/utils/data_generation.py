@@ -85,6 +85,112 @@ def sorted_blocks(n: int, seed: int) -> list[int]:
     return [x for block in blocks for x in block]
 
 
+def long_runs(n: int, seed: int) -> list[int]:
+    """Return a list made of relatively long ascending or descending runs."""
+    rng = random.Random(seed)
+    values: list[int] = []
+    while len(values) < n:
+        remaining = n - len(values)
+        low = max(1, n // 8)
+        high = max(low, n // 3)
+        length = min(remaining, rng.randint(low, high))
+        start = rng.randint(-3 * max(n, 1), 3 * max(n, 1))
+        block = list(range(start, start + length))
+        if rng.random() < 0.35:
+            block.reverse()
+        values.extend(block)
+    return values
+
+
+def short_runs(n: int, seed: int) -> list[int]:
+    """Return many short monotone runs."""
+    rng = random.Random(seed)
+    values: list[int] = []
+    descending = bool(seed & 1)
+    while len(values) < n:
+        remaining = n - len(values)
+        length = min(remaining, rng.randint(1, min(8, max(1, remaining))))
+        start = rng.randint(-2 * max(n, 1), 2 * max(n, 1))
+        block = list(range(start, start + length))
+        if descending:
+            block.reverse()
+        values.extend(block)
+        descending = not descending
+    return values
+
+
+def irregular_runs(n: int, seed: int) -> list[int]:
+    """Return monotone runs with irregular lengths and directions."""
+    rng = random.Random(seed)
+    values: list[int] = []
+    max_run = max(2, int(n ** 0.5) + 5)
+    while len(values) < n:
+        remaining = n - len(values)
+        length = min(remaining, rng.randint(1, max_run))
+        start = rng.randint(-4 * max(n, 1), 4 * max(n, 1))
+        block = list(range(start, start + length))
+        if rng.random() < 0.5:
+            block.reverse()
+        values.extend(block)
+    return values
+
+
+def organ_pipe(n: int, seed: int) -> list[int]:
+    """Return values that increase toward the center and then decrease."""
+    return [min(i, n - 1 - i) for i in range(n)]
+
+
+def sawtooth(n: int, seed: int) -> list[int]:
+    """Return a repeated increasing ramp pattern."""
+    if n <= 0:
+        return []
+    rng = random.Random(seed)
+    base_period = max(2, int(n ** 0.5))
+    period = min(n, base_period + rng.randint(0, min(5, base_period)))
+    return [i % period for i in range(n)]
+
+
+def all_equal(n: int, seed: int) -> list[int]:
+    """Return a list where every value is identical."""
+    return [seed % 17 - 8 for _ in range(n)]
+
+
+def mostly_equal_with_noise(n: int, seed: int) -> list[int]:
+    """Return mostly identical values with deterministic sparse noise."""
+    if n <= 0:
+        return []
+    rng = random.Random(seed)
+    base = rng.randint(-3, 3)
+    values = [base for _ in range(n)]
+    noisy_positions = rng.sample(range(n), k=min(n, max(1, n // 20)))
+    for position in noisy_positions:
+        noise = base
+        while noise == base:
+            noise = rng.randint(base - max(n, 1), base + max(n, 1))
+        values[position] = noise
+    return values
+
+
+def adversarial_runs(n: int, seed: int) -> list[int]:
+    """Return short alternating runs with duplicate-heavy boundaries."""
+    rng = random.Random(seed)
+    values: list[int] = []
+    descending = True
+    lengths = [2, 3, 5, 8, 13]
+    while len(values) < n:
+        remaining = n - len(values)
+        length = min(remaining, rng.choice(lengths))
+        start = rng.randint(-max(n, 1), max(n, 1))
+        block = list(range(start, start + length))
+        if descending:
+            block.reverse()
+        if values and rng.random() < 0.4:
+            block[0] = values[-1]
+        values.extend(block)
+        descending = not descending
+    return values
+
+
 def gaussian_distribution(n: int, seed: int) -> list[int]:
     """Return rounded Gaussian-like integer samples."""
     rng = random.Random(seed)
@@ -126,6 +232,14 @@ DATASET_FACTORIES: dict[str, DatasetFactory] = {
     "with_negatives": with_negatives,
     "periodic_pattern": periodic_pattern,
     "sorted_blocks": sorted_blocks,
+    "long_runs": long_runs,
+    "short_runs": short_runs,
+    "irregular_runs": irregular_runs,
+    "organ_pipe": organ_pipe,
+    "sawtooth": sawtooth,
+    "all_equal": all_equal,
+    "mostly_equal_with_noise": mostly_equal_with_noise,
+    "adversarial_runs": adversarial_runs,
     "gaussian_distribution": gaussian_distribution,
     "zipf_like": zipf_like,
 }
