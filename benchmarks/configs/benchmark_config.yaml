@@ -1,0 +1,50 @@
+seed: 42
+repetitions: 3
+sizes: [16, 64]
+datasets:
+  - random_uniform
+  - already_sorted
+  - reverse_sorted
+  - nearly_sorted
+  - many_duplicates
+  - few_distinct
+  - with_negatives
+  - periodic_pattern
+  - sorted_blocks
+  - gaussian_distribution
+  - zipf_like
+  - small_random
+algorithms:
+  - bubble_sort
+  - optimized_bubble_sort
+  - selection_sort
+  - insertion_sort
+  - binary_insertion_sort
+  - merge_sort
+  - iterative_merge_sort
+  - quick_sort
+  - randomized_quick_sort
+  - three_way_quick_sort
+  - heap_sort
+  - shell_sort
+  - counting_sort
+  - radix_sort
+  - bucket_sort
+  - timsort
+  - introsort
+  - cocktail_shaker_sort
+  - comb_sort
+  - gnome_sort
+  - odd_even_sort
+  - cycle_sort
+  - bitonic_sort
+  - pancake_sort
+  - strand_sort
+  - tree_sort
+  - tournament_sort
+  - adaptive_hybrid_sort
+  - entropy_aware_sort
+  - run_detection_hybrid_sort
+collect_memory: true
+estimate_comparisons: true
+output_csv: benchmarks/results/raw/results.csv
